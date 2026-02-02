@@ -1,0 +1,93 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Header with the Red "V" Shape Background */
+.main-header {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    background: #fff;
+    overflow: hidden;
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 300px solid transparent;
+    border-right: 300px solid transparent;
+    border-top: 500px solid #ff4d4d; /* Red color */
+    z-index: 1;
+    /* This creates a downward triangle. 
+       To match the screenshot (an inverted V or A shape outline), 
+       we can use a different approach or an SVG. 
+       Let's try to mimic the "Red V" or "Caution tape" look more simply via a background image or gradients 
+       if the triangle isn't perfect.
+       
+       Actually, looking at the screenshot, it looks like a large red "M" or "V" or truss structure.
+       Let's use a blurred abstract red shape for now to keep it clean.
+    */
+    display: none; /* Disabling the simple triangle for a better V shape below */
+}
+
+.main-header {
+    background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg"><path d="M-100 -50 L100 450 L200 450 L50 -50 Z" fill="%23ff4d4d" opacity="0.8"/><path d="M700 -50 L900 450 L800 450 L600 -50 Z" fill="%23ff4d4d" opacity="0.8"/><path d="M150 450 L400 0 L650 450" stroke="%23333" stroke-width="50" fill="none" opacity="0.1"/></svg>');
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* The Box with Text */
+.header-box {
+    position: relative;
+    z-index: 2;
+    border: 5px solid #333;
+    padding: 20px 60px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: #333;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Mugshot Styling */
+.mugshot-img {
+    border: 5px solid #333;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+
+.mugshot-img:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.status-text {
+    color: #555;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Skills List */
+.skill-list li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.quote-box {
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
